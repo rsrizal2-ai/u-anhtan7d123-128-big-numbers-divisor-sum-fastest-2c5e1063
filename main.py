@@ -56,8 +56,9 @@ except Exception:
  data=sys.stdin.buffer.read().split();out=None
 v=list(map(int,data));cache={};ans=[]
 for n in v[1:1+v[0]]:
- if n not in cache:cache[n]=sigma(n)
- ans.append(str(cache[n]))
+ a=cache.get(n)
+ if a is None:a=cache[n]=sigma(n)
+ ans.append(str(a))
 t='\n'.join(ans)+'\n'
 if out:open(out,'w').write(t)
 else:sys.stdout.write(t)
